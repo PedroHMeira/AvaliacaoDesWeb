@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <header>
+        <h1>Controle de Estoque</h1>
+        <p>Movimentações de entrada e saída de produtos</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2 id="tituloForm">Nova movimentação</h2>
+            <form id="formulario">
+                <div class="campo">
+                    <label for="id">Id</label>
+                    <input type="number" id="id" min="1" required>
+                </div>
+                <div class="campo">
+                    <label for="produto">Produto</label>
+                    <input type="text" id="produto" required>
+                </div>
+                <div class="campo">
+                    <label for="tipo">Tipo de movimentação</label>
+                    <select id="tipo" required>
+                        <option value="E">Entrada (E)</option>
+                        <option value="S">Saída (S)</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="quantidade">Quantidade</label>
+                    <input type="number" id="quantidade" min="1" required>
+                </div>
+                <div class="campo">
+                    <label for="responsavel">Responsável</label>
+                    <input type="text" id="responsavel" required>
+                </div>
+                <div class="botoes">
+                    <button type="submit" id="botaoSalvar">Cadastrar</button>
+                    <button
+                        type="button"
+                        id="botaoCancelar"
+                        class="secundario"
+                        onclick="limparFormulario()"
+                    >
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+            <p id="mensagem"></p>
+        </section>
+
+        <section class="card">
+            <h2>Saldo em estoque</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Saldo atual</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaSaldo"></tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Movimentações</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Produto</th>
+                        <th>Tipo</th>
+                        <th>Quantidade</th>
+                        <th>Responsável</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="scripts/index.js"></script>
+</body>
+</html>
